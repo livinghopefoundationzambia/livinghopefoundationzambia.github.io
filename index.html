@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living Hope Foundation (LIHOF) – Zambia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>emailjs.init('Wj84Qt78FEchDyAwG');</script>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    /* ── Color palette ── */
+    :root {
+      --green-dark:  #1a4731;
+      --green-mid:   #2d6a4f;
+      --green-light: #52b788;
+      --amber:       #e76f1a;
+      --amber-light: #f4a461;
+      --cream:       #fdf6ec;
+      --gray-light:  #f5f5f0;
+      --text-muted:  #5a5a5a;
+    }
+
+    /* ── Typography helpers ── */
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--green-dark);
+      margin-bottom: 1.2rem;
+    }
+    .section-body {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(26, 71, 49, 0.95);
+      backdrop-filter: blur(8px);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-brand span.badge {
+      background: var(--amber);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber-light); }
+    .nav-cta {
+      background: var(--amber);
+      color: #fff !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #c55d10 !important; color: #fff !important; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(135deg, var(--green-dark) 0%, #0e2b1d 100%);
+      overflow: hidden;
+      padding: 0 5%;
+    }
+    .hero-bg-overlay {
+      position: absolute; inset: 0;
+      background: url('images/IMG-20260228-WA0007.jpg') center/cover no-repeat;
+      opacity: 0.18;
+    }
+    .hero-content {
+      position: relative;
+      max-width: 700px;
+      padding-top: 80px;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow .line { width: 40px; height: 2px; background: var(--amber); }
+    .hero-eyebrow span {
+      color: var(--amber-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .hero-content h1 em {
+      font-style: normal;
+      color: var(--amber-light);
+    }
+    .hero-content p {
+      color: rgba(255,255,255,0.82);
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
+      max-width: 560px;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--amber);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #c55d10; transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid rgba(255,255,255,0.6);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 3.5rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 2rem;
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--amber-light);
+      font-weight: 700;
+    }
+    .hero-stat-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.3;
+      max-width: 120px;
+    }
+    .hero-image-side {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 44%;
+      overflow: hidden;
+      display: none;
+    }
+    @media (min-width: 960px) { .hero-image-side { display: block; } }
+    .hero-image-side img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.85;
+    }
+    .hero-image-side::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--green-dark) 0%, transparent 30%);
+      z-index: 1;
+    }
+
+    /* ── Section wrapper ── */
+    section { padding: 5rem 5%; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ── About ── */
+    #about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-image-stack {
+      position: relative;
+    }
+    .about-image-stack .img-main {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      height: 400px;
+      display: block;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .about-image-stack .img-accent {
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 45%;
+      border-radius: 8px;
+      border: 4px solid #fff;
+      object-fit: cover;
+      height: 180px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    @media (max-width: 768px) { .about-image-stack .img-accent { display: none; } }
+    .about-text { padding-top: 1rem; }
+    .about-text .section-body { margin-bottom: 1.5rem; }
+    .vision-mission {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-top: 2rem;
+    }
+    .vm-card {
+      background: #fff;
+      border-left: 3px solid var(--green-light);
+      padding: 1.2rem 1.4rem;
+      border-radius: 0 6px 6px 0;
+    }
+    .vm-card h4 {
+      color: var(--green-dark);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .vm-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── Programs ── */
+    #programs { background: #fff; }
+    .programs-intro { text-align: center; margin-bottom: 3.5rem; }
+    .programs-intro .section-body { margin: 0 auto; }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .program-card {
+      background: var(--gray-light);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .program-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+    .program-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .program-card-body { padding: 1.5rem; }
+    .program-icon {
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      background: var(--green-dark);
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+      font-size: 1.3rem;
+    }
+    .program-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+    .program-card p { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* ── Impact numbers ── */
+    #impact {
+      background: var(--green-dark);
+      color: #fff;
+      text-align: center;
+    }
+    #impact .section-title { color: #fff; }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .impact-card { padding: 1rem; }
+    .impact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--amber-light);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .impact-unit { font-size: 1.4rem; }
+    .impact-label {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      margin-top: 0.5rem;
+      line-height: 1.4;
+    }
+
+    /* ── Gallery ── */
+    #gallery { background: var(--cream); }
+    .gallery-intro { margin-bottom: 2.5rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+    @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      position: relative;
+      background: #ddd;
+    }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 200px;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+      padding: 1.5rem 1rem 0.75rem;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+
+    /* ── Where we work ── */
+    #where { background: #fff; }
+    .where-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    @media (max-width: 700px) { .where-grid { grid-template-columns: 1fr; } }
+    .location-card {
+      background: var(--gray-light);
+      border-radius: 10px;
+      padding: 2rem;
+      border-top: 3px solid var(--green-light);
+    }
+    .location-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--green-dark);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .location-card ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .location-card ul li { padding: 0.3rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .location-card ul li:last-child { border-bottom: none; }
+    .location-card ul li::before {
+      content: '→ ';
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* ── Partners strip ── */
+    #partners { background: var(--cream); padding: 3rem 5%; }
+    #partners .section-label { display: block; text-align: center; margin-bottom: 1.5rem; }
+    .partners-list {
+      display: flex; flex-wrap: wrap; gap: 0.7rem;
+      justify-content: center;
+    }
+    .partner-tag {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Donate ── */
+    #donate {
+      background: linear-gradient(135deg, var(--amber) 0%, #c55d10 100%);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 5%;
+    }
+    #donate .section-title { color: #fff; margin-bottom: 1rem; }
+    #donate p { color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 600px; margin: 0 auto 2.5rem; }
+    .donate-cards {
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .donate-card {
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      min-width: 200px;
+    }
+    .donate-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 0.4rem;
+    }
+    .donate-card p { font-size: 0.9rem; margin: 0; color: #fff; }
+    .bank-details {
+      background: rgba(0,0,0,0.15);
+      border-radius: 8px;
+      padding: 1.5rem 2rem;
+      display: inline-block;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    .bank-details h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.8rem;
+    }
+    .bank-details table { border-collapse: collapse; }
+    .bank-details td { padding: 0.2rem 1rem 0.2rem 0; font-size: 0.9rem; }
+    .bank-details td:first-child { color: rgba(255,255,255,0.7); font-size: 0.82rem; }
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: var(--amber);
+      padding: 0.85rem 2.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.15s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    /* ── Contact ── */
+    #contact { background: var(--green-dark); color: #fff; padding: 5rem 5%; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+    #contact .section-title { color: #fff; }
+    #contact .section-body { color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-item-text { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+    .contact-item-text strong { display: block; color: #fff; margin-bottom: 0.15rem; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .contact-form {
+      background: rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 2rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.4rem;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group select option {
+      background: #1a4731;
+      color: #fff;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--amber-light); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .btn-submit {
+      background: var(--amber);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: #c55d10; }
+
+    /* ── Footer ── */
+    footer {
+      background: #0e2b1d;
+      color: rgba(255,255,255,0.6);
+      padding: 2rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--amber-light); text-decoration: none; }
+    .footer-brand { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.1rem; }
+
+    /* ── Volunteer strip ── */
+    #volunteer {
+      background: var(--green-mid);
+      color: #fff;
+      padding: 3.5rem 5%;
+      text-align: center;
+    }
+    #volunteer h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; }
+    #volunteer p { color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 1.8rem; }
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+    .challenge-item {
+      display: flex; gap: 0.75rem; align-items: flex-start;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.9);
+    }
+    .challenge-item::before {
+      content: '!';
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      background: var(--amber);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.75rem;
+      color: #fff;
+      margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     NAVIGATION
+════════════════════════════════ -->
+<nav>
+  <a class="nav-brand" href="#hero">
+    Living Hope Foundation
+    <span class="badge">LIHOF</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#donate" class="nav-cta">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="line"></span>
+      <span>Zambia &middot; Est. 1996</span>
+    </div>
+    <h1>Building <em>Living Hope</em><br>in the Heart of Africa</h1>
+    <p>
+      We empower communities across Zambia through education, sustainable agriculture,
+      health, and climate resilience — giving vulnerable children and families the tools
+      to shape their own future.
+    </p>
+    <div class="hero-buttons">
+      <a href="#programs" class="btn-primary">Our Programs</a>
+      <a href="#donate" class="btn-outline">Support Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">60K+</div>
+        <div class="hero-stat-label">Children supported through education</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">490</div>
+        <div class="hero-stat-label">Pupils currently enrolled</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">15 ha</div>
+        <div class="hero-stat-label">Forest conserved for biodiversity</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image-side">
+    <img src="images/IMG-20260228-WA0007.jpg" alt="Children outside Living Hope Foundation" />
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     ABOUT
+════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-stack">
+        <img class="img-main" src="images/IMG-20260228-WA0012.jpg" alt="Students at Mumbwa school" />
+        <img class="img-accent" src="images/IMG-20260228-WA0013.jpg" alt="Girls studying at school" />
+      </div>
+      <div class="about-text">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">A Community-Led NGO Rooted in Zambia Since 1996</h2>
+        <p class="section-body">
+          Living Hope Foundation (LIHOF) — formerly known as Zambia Shanty Community Development
+          Organisation (ZASCODEO) — was established on 12&nbsp;October&nbsp;1996. Operating across
+          Eastern and Central Provinces, we work in the thematic areas of education, climate change,
+          livelihoods, child care, and health.
+        </p>
+        <p class="section-body" style="margin-top:1rem;">
+          Our approach is simple: <strong>help the community help itself</strong>. By intervening in
+          areas critical for survival, we create long-term, positive impacts on the livelihoods of
+          the most vulnerable people in Zambia.
+        </p>
+        <div class="vision-mission">
+          <div class="vm-card">
+            <h4>Our Vision</h4>
+            <p>Building a vibrant community that champions sustainable livelihoods and nurtures a healthy population for a brighter future.</p>
+          </div>
+          <div class="vm-card">
+            <h4>Our Mission</h4>
+            <p>Advancing innovative and sustainable solutions to combat poverty, eradicate hunger, and address climate change through community empowerment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     PROGRAMS
+════════════════════════════════ -->
+<section id="programs">
+  <div class="container">
+    <div class="programs-intro">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Our Programs</h2>
+      <p class="section-body">
+        From classrooms to farmland, we address the interconnected challenges of poverty, education,
+        nutrition, and environmental degradation.
+      </p>
+    </div>
+    <div class="programs-grid">
+
+      <div class="program-card">
+        <img class="program-card-img" src="images/IMG-20260228-WA0013.jpg" alt="Students learning" />
+        <div class="program-card-body">
+          <div class="program-icon">&#127979;</div>
+          <h3>Education</h3>
+          <p>Two community schools serve 490 pupils from pre-school to Grade 9, staffed by volunteer and government teachers. Daily feeding programs ensure children attend and stay focused. In 24 years, over 60,000 vulnerable children have received an education through LIHOF.</p>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <img class="program-card-img" src="images/IMG-20260228-WA0008.jpg" alt="Children eating school meal" />
+        <div class="program-card-body">
+          <div class="program-icon">&#127825;</div>
+          <h3>Health &amp; Nutrition</h3>
+          <p>We provide supplementary feeding to school children and malnourished community members, promote GMO-free local crops, and run sensitisation programs on malaria, TB, and waterborne diseases. Psychosocial counselling is offered by trained personnel.</p>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <img class="program-card-img" src="images/IMG-20260228-WA0009.jpg" alt="Boys with maize harvest" />
+        <div class="program-card-body">
+          <div class="program-icon">&#127807;</div>
+          <h3>Livelihoods &amp; Skills</h3>
+          <p>We train small-scale farmers, widows, older orphans, and youth in smart agriculture, bee keeping, free-range chicken rearing, gardening, tailoring, and village banking — building economic self-reliance from the ground up.</p>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <img class="program-card-img" src="images/IMG-20260228-WA0010.jpg" alt="Intercropping field" />
+        <div class="program-card-body">
+          <div class="program-icon">&#127758;</div>
+          <h3>Climate Change &amp; Agroforestry</h3>
+          <p>As a member of the Zambia Alliance for Agro-ecology and Biodiversity (ZAAB), we conserve 15 hectares of forest, promote intercropping (sunflower &amp; groundnuts), organic free-range farming, and train 15 community Lead Farmers in climate-smart practices.</p>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <img class="program-card-img" src="images/IMG-20260228-WA0011.jpg" alt="Water tower" />
+        <div class="program-card-body">
+          <div class="program-icon">&#128167;</div>
+          <h3>Water, Sanitation &amp; Hygiene</h3>
+          <p>LIHOF has built boreholes in Kalindi Village (Shibuyunji District) with support from well-wishers, and continues to expand clean water access across communities in Central and Eastern Provinces through awareness campaigns and infrastructure.</p>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <img class="program-card-img" src="images/IMG-20260228-WA0007.jpg" alt="Children at LIHOF orphanage" />
+        <div class="program-card-body">
+          <div class="program-icon">&#10084;&#65039;</div>
+          <h3>Child Care Facility</h3>
+          <p>Our transit home, operating since January 2003, houses children aged 6–18 who have been neglected or abandoned. Placed by government, children receive education, nutrition, shelter, healthcare, and ongoing psychosocial support until permanent homes are found.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     IMPACT NUMBERS
+════════════════════════════════ -->
+<section id="impact">
+  <div class="container" style="text-align:center;">
+    <span class="section-label" style="color:var(--amber-light);">Our Impact</span>
+    <h2 class="section-title">Decades of Change,<br>Measured in Lives</h2>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-num">60<span class="impact-unit">K+</span></div>
+        <div class="impact-label">Children supported through education since 1996</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">490</div>
+        <div class="impact-label">Active pupils across two community schools</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">390<span class="impact-unit">+</span></div>
+        <div class="impact-label">Children counselled for psychosocial support</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">15</div>
+        <div class="impact-label">Hectares of forest conserved for biodiversity</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">15</div>
+        <div class="impact-label">Lead farmers trained as trainers in agroforestry</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">2</div>
+        <div class="impact-label">Boreholes built bringing clean water to communities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     GALLERY
+════════════════════════════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-intro">
+      <span class="section-label">Photo Gallery</span>
+      <h2 class="section-title">Life on the Ground</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item wide">
+        <img src="images/IMG-20260228-WA0007.jpg" alt="Children in front of Living Hope Foundation building, Lusaka" />
+        <div class="gallery-caption">Living Hope Foundation — Lusaka Centre</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG-20260228-WA0008.jpg" alt="School children receiving their daily meal" />
+        <div class="gallery-caption">Daily school feeding programme</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG-20260228-WA0013.jpg" alt="Girls studying at school desk" />
+        <div class="gallery-caption">Learning at Mumbwa community school</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG-20260228-WA0012.jpg" alt="Children outside Mumbwa school" />
+        <div class="gallery-caption">Students at Nangoma-Mumbwa school</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG-20260228-WA0006.jpg" alt="Community training workshop" />
+        <div class="gallery-caption">Community livelihood training session</div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="images/IMG-20260228-WA0010.jpg" alt="Intercropping field in Zambia" style="min-height:240px;" />
+        <div class="gallery-caption">Intercropping field — climate-smart agriculture</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG-20260228-WA0009.jpg" alt="Boys holding maize from garden" />
+        <div class="gallery-caption">School garden harvest</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG-20260228-WA0011.jpg" alt="Water tower in the community" />
+        <div class="gallery-caption">WASH programme — community water tower</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     WHERE WE WORK
+════════════════════════════════ -->
+<section id="where">
+  <div class="container">
+    <span class="section-label">Geographic Reach</span>
+    <h2 class="section-title">Where We Work</h2>
+    <p class="section-body">
+      LIHOF operates in two provinces of Zambia, embedded within the communities it serves.
+    </p>
+    <div class="where-grid">
+      <div class="location-card">
+        <h3>&#127963; Central Province</h3>
+        <ul>
+          <li>Lusaka — Roma Township (Head Centre)</li>
+          <li>Mumbwa District — Nangoma community school</li>
+          <li>Shibuyunji District — Kalindi Village</li>
+          <li>Senior Chief Shakumbila &amp; Chitanda Chiefdoms</li>
+        </ul>
+      </div>
+      <div class="location-card">
+        <h3>&#127963; Eastern Province</h3>
+        <ul>
+          <li>Mambwe District — Senior Chief Nsefu Chiefdom</li>
+          <li>Mambwe District — Chief Mkhanya &amp; Kakumbi Chiefdoms</li>
+          <li>Lusangazi District — Chief Nsandwe Chiefdom</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     VOLUNTEER / CHALLENGES
+════════════════════════════════ -->
+<section id="volunteer">
+  <div class="container">
+    <h2>How You Can Help</h2>
+    <p>
+      LIHOF runs largely on volunteers and the generosity of donors. Here are the areas where
+      your skills, time, or resources are needed most:
+    </p>
+    <div class="challenges-grid">
+      <div class="challenge-item">Help build school infrastructure in Eastern &amp; Central Provinces</div>
+      <div class="challenge-item">Provide teaching and learning materials for both schools</div>
+      <div class="challenge-item">Support remunerating volunteer teachers and care workers</div>
+      <div class="challenge-item">Fund climate change, agroforestry and biodiversity activities</div>
+      <div class="challenge-item">Volunteer at the orphanage (transit home) in Roma, Lusaka</div>
+      <div class="challenge-item">Help connect electricity to the Nangoma-Mumbwa school</div>
+      <div class="challenge-item">Donate or fundraise for LIHOF internationally</div>
+      <div class="challenge-item">Provide transport or field motorbikes for field operations</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     PARTNERS
+════════════════════════════════ -->
+<section id="partners">
+  <div class="container">
+    <span class="section-label">Past &amp; Current Partners</span>
+    <div class="partners-list">
+      <span class="partner-tag">Zambia National AIDS Network (ZNAN)</span>
+      <span class="partner-tag">Ministry of Education</span>
+      <span class="partner-tag">Ministry of Community Development &amp; Social Welfare</span>
+      <span class="partner-tag">Child in Need Network</span>
+      <span class="partner-tag">Africa Vision of Hope</span>
+      <span class="partner-tag">Anchor of Hope Charities</span>
+      <span class="partner-tag">Community Without Borders</span>
+      <span class="partner-tag">Project Concern International</span>
+      <span class="partner-tag">ZAAB — Zambia Alliance for Agro-ecology &amp; Biodiversity</span>
+      <span class="partner-tag">Kasisi Agroecological Centre</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     DONATE
+════════════════════════════════ -->
+<section id="donate">
+  <div class="container">
+    <span class="section-label" style="color:rgba(255,255,255,0.75);">Make a Difference</span>
+    <h2 class="section-title">Every Donation Changes a Life</h2>
+    <p>
+      Your contribution directly funds meals, education, clean water, and climate resilience
+      for Zambia's most vulnerable communities. No donation is too small.
+    </p>
+    <div class="donate-cards">
+      <div class="donate-card">
+        <h3>Feed a Child</h3>
+        <p>One daily school meal keeps children learning and healthy.</p>
+      </div>
+      <div class="donate-card">
+        <h3>Support Education</h3>
+        <p>Teaching materials, school supplies, and volunteer stipends.</p>
+      </div>
+      <div class="donate-card">
+        <h3>Plant a Tree</h3>
+        <p>Help expand our agroforestry and conservation programmes.</p>
+      </div>
+    </div>
+    <div class="bank-details">
+      <h4>Bank Transfer Details</h4>
+      <table>
+        <tr><td>Bank</td><td><strong>Access Bank Zambia</strong></td></tr>
+        <tr><td>Account Name</td><td><strong>Living Hope Foundation</strong></td></tr>
+        <tr><td>Account No.</td><td><strong>0010011038201</strong></td></tr>
+      </table>
+    </div>
+    <br />
+    <a href="#contact" class="btn-white">Get in Touch to Donate</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     CONTACT
+════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="section-label" style="color:var(--amber-light);">Get in Touch</span>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-body">
+          Whether you want to volunteer, donate, visit our centre, or partner with us — we
+          would love to hear from you.
+        </p>
+
+        <div class="contact-item">
+          <div class="contact-icon">&#127968;</div>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            Plot No. 139A, Ngwerere Road, Roma<br>
+            P.O. Box 31624, Lusaka, Zambia
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">&#128222;</div>
+          <div class="contact-item-text">
+            <strong>Phone</strong>
+            +260 977 152699 &mdash; Geoffrey Kamutande (Executive Director)<br>
+            +260 977 421600 &mdash; Mary Namukwai<br>
+            +260 977 649525 &mdash; Bether Banda
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">&#9993;&#65039;</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <a href="mailto:livinghopefoundation@live.com" style="color:var(--amber-light);">livinghopefoundation@live.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">&#128337;</div>
+          <div class="contact-item-text">
+            <strong>Visiting Hours</strong>
+            The orphanage centre is open to volunteers and visitors any day of the week, including weekends.<br>
+            <em style="font-size:0.82rem;opacity:0.7;">Located near Garden and Chipata Compounds, Roma.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <p style="color:rgba(255,255,255,0.6); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1.5rem; font-weight:600;">Send a Message</p>
+        <form id="contact-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="from_name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="from_email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>I am interested in</label>
+            <select id="interest">
+              <option value="">Select one...</option>
+              <option>Making a donation</option>
+              <option>Volunteering</option>
+              <option>Partnership / Collaboration</option>
+              <option>Visiting the centre</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="message" placeholder="Tell us how you'd like to help..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">Send Message</button>
+          <p id="form-status" style="margin-top:0.8rem; font-size:0.9rem; text-align:center; display:none;"></p>
+        </form>
+
+        <script>
+          document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('submit-btn');
+            const status = document.getElementById('form-status');
+
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+            status.style.display = 'none';
+
+            const params = {
+              name:     document.getElementById('from_name').value,
+              email:    document.getElementById('from_email').value,
+              interest: document.getElementById('interest').value || 'Not specified',
+              message:  document.getElementById('message').value
+            };
+
+            emailjs.send('service_x7ywupr', 'template_7nqgj4l', params)
+              .then(function() {
+                status.style.color = '#74c69d';
+                status.textContent = 'Message sent successfully! We will get back to you soon.';
+                status.style.display = 'block';
+                document.getElementById('contact-form').reset();
+                btn.textContent = 'Send Message';
+                btn.disabled = false;
+              }, function(error) {
+                status.style.color = '#f4a261';
+                status.textContent = 'Something went wrong. Please email us directly at livinghopefoundationzambia@gmail.com';
+                status.style.display = 'block';
+                btn.textContent = 'Send Message';
+                btn.disabled = false;
+              });
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+<footer>
+  <div>
+    <div class="footer-brand">Living Hope Foundation</div>
+    <div style="margin-top:0.3rem;">Plot 139A, Ngwerere Rd, Roma &mdash; Lusaka, Zambia</div>
+  </div>
+  <div style="text-align:right;">
+    <div>&copy; 2025 Living Hope Foundation (LIHOF)</div>
+    <div style="margin-top:0.3rem;">
+      Reg. No. L/mumbw/4008560 &nbsp;&bull;&nbsp;
+      <a href="mailto:livinghopefoundation@live.com">livinghopefoundation@live.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
