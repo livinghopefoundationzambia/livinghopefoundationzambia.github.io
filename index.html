@@ -104,6 +104,62 @@
     }
     .nav-cta:hover { background: #c55d10 !important; color: #fff !important; }
 
+    /* ── Hamburger button ── */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 101;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 820px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(26, 71, 49, 0.98);
+        backdrop-filter: blur(10px);
+        justify-content: center;
+        align-items: center;
+        z-index: 99;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; text-align: center; }
+      .nav-links a {
+        display: block;
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+      }
+      .nav-links li:last-child a {
+        margin: 1.5rem auto 0;
+        display: inline-block;
+        width: auto;
+        border-bottom: none;
+        padding: 0.75rem 2.5rem;
+        font-size: 1rem;
+      }
+    }
+
     /* ── Hero ── */
     #hero {
       min-height: 100vh;
@@ -632,15 +688,32 @@
     Living Hope Foundation
     <span class="badge">LIHOF</span>
   </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#programs">Programs</a></li>
-    <li><a href="#impact">Impact</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#donate" class="nav-cta">Donate</a></li>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about"    onclick="closeNav()">About</a></li>
+    <li><a href="#programs" onclick="closeNav()">Programs</a></li>
+    <li><a href="#impact"   onclick="closeNav()">Impact</a></li>
+    <li><a href="#gallery"  onclick="closeNav()">Gallery</a></li>
+    <li><a href="#contact"  onclick="closeNav()">Contact</a></li>
+    <li><a href="#donate"   onclick="closeNav()" class="nav-cta">Donate</a></li>
   </ul>
 </nav>
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const links  = document.getElementById('nav-links');
+  toggle.addEventListener('click', function() {
+    toggle.classList.toggle('open');
+    links.classList.toggle('open');
+    document.body.style.overflow = links.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeNav() {
+    toggle.classList.remove('open');
+    links.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+</script>
 
 <!-- ════════════════════════════════
      HERO
